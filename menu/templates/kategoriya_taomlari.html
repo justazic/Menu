@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f4f6f9; color: #333; padding: 20px; line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: #dc3545; border-bottom: 3px solid #dc3545; padding-bottom: 10px; margin-bottom: 20px; font-weight: 700; }
+        .back-link { display: inline-block; margin-bottom: 25px; color: #6c757d; text-decoration: none; font-weight: 500; }
+        .back-link:hover { color: #333; text-decoration: underline; }
+        .taom-karta { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); margin-bottom: 20px; padding: 20px; transition: box-shadow 0.3s ease; }
+        .taom-karta:hover { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        .taom-karta h2 { font-size: 1.4em; margin-top: 0; margin-bottom: 8px; }
+        .taom-karta h2 a { color: #333; text-decoration: none; font-weight: 600; }
+        .taom-karta h2 a:hover { color: #dc3545; text-decoration: underline; }
+        .narx { font-size: 1.1em; color: #28a745; font-weight: bold; margin-top: 5px; display: block; }
+        .batafsil-link { color: #007bff; text-decoration: none; font-weight: bold; margin-left: 5px; }
+        .batafsil-link:hover { text-decoration: underline; }
+        .vaqt { font-size: 0.9em; color: #999; margin-top: 10px; border-top: 1px dashed #eee; padding-top: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>{{ kategoriya.nomi }} Taomlari</h1>
+    
+    <p><a href="{% url 'kategoriyalar_royxati' %}" class="back-link">← Barcha Kategoriyalarga qaytish</a></p>
+
+    {% for taom in taomlar %}
+        <div class="taom-karta">
+            <h2><a href="{% url 'taom_detali' taom_id=taom.id %}">{{ taom.sarlavha }}</a></h2>
+            <p>
+                {{ taom.matn|truncatewords:20 }} 
+                <a href="{% url 'taom_detali' taom_id=taom.id %}" class="batafsil-link">Ko'rish...</a>
+            </p>
+            <span class="narx">{{ taom.narxi }} so'm</span>
+            <small class="vaqt">Tayyorlanish vaqti: {{ taom.tayyorlanish_vaqti }} daqiqa</small>
+        </div>
+    {% empty %}
+        <p>Bu kategoriyada hozircha taomlar mavjud emas.</p>
+    {% endfor %}
+</div>
+</body>
+</html>

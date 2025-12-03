@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f4f6f9; color: #333; padding: 20px; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #007bff; border-bottom: 3px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; font-weight: 700; }
+        .back-link { display: inline-block; margin-bottom: 25px; color: #6c757d; text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
+        .back-link:hover { color: #333; text-decoration: underline; }
+        .kategoriya-karta { background: #fff; border: 1px solid #e9ecef; border-radius: 8px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); margin-bottom: 15px; padding: 15px 20px; font-size: 1.2em; transition: transform 0.2s ease; }
+        .kategoriya-karta:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); background-color: #f8f9fa; }
+        .kategoriya-karta a { display: block; text-decoration: none; color: #007bff; font-weight: 600; }
+        .kategoriya-karta a:hover { color: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>{{ title }}</h1>
+    
+    <p><a href="{% url 'menu_bosh_sahifa' %}" class="back-link">← Bosh Sahifaga</a></p>
+
+    {% for kategoriya in kategoriyalar %}
+        <div class="kategoriya-karta">
+            <a href="{% url 'kategoriya_taomlari' kategoriya_id=kategoriya.id %}">
+                {{ kategoriya.nomi }}
+            </a>
+        </div>
+    {% empty %}
+        <p>Hozircha hech qanday kategoriya mavjud emas.</p>
+    {% endfor %}
+</div>
+</body>
+</html>
